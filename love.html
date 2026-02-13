@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4d6d, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 55px;
+    margin: 0;
+    animation: glow 2s ease-in-out infinite alternate;
+    z-index: 20;
+  }
+
+  p {
+    font-size: 22px;
+    max-width: 600px;
+    margin-top: 20px;
+    line-height: 1.6;
+    z-index: 20;
+  }
+
+  .love-btn {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: none;
+    background: white;
+    color: #ff4d6d;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 20;
+  }
+
+  .love-btn:hover {
+    background: #ffe6eb;
+    transform: scale(1.05);
+  }
+
+  .gif-container {
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 20;
+  }
+
+  .gif-container.show {
+    opacity: 1;
+  }
+
+  .gif-container img {
+    width: 220px;
+    border-radius: 15px;
+    margin-top: 10px;
+  }
+
+  /* FLOATING HEARTS */
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  /* FLOATING PHOTOS */
+  .floating-photo {
+    position: absolute;
+    bottom: -200px;
+    width: 220px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: floatUp linear forwards;
+    z-index: 5;
+  }
+
+  /* FLOATING INITIALS */
+  .initial {
+    position: absolute;
+    bottom: -150px;
+    font-weight: bold;
+    font-size: 90px;
+    color: white;
+    text-shadow:
+      0 0 15px white,
+      0 0 30px pink,
+      0 0 60px red;
+    animation: floatUp linear forwards;
+    z-index: 15;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px white, 0 0 20px pink; }
+    to { text-shadow: 0 0 30px white, 0 0 60px red; }
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-120vh);
+      opacity: 0;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+
+<h1>I Love You Forever & Ever Mero Dalli❤️💍 </h1>
+
+<p>
+You make my world brighter every single day babyy.  
+I’m soo sooo sooooo lucky to have you in my life😘.  
+Thank you for being my happiness, my peace, and my forever. 💞
+</p>
+
+<button class="love-btn" onclick="showGif()">
+  I Love You Moree ❤️💍 
+</button>
+
+<div class="gif-container" id="gifBox">
+  <!-- Put your cute gif file name below -->
+  <img src="cute.gif" alt="Cute Love GIF">
+</div>
+
+<script>
+
+/* 🎵 Background Music After Yes */
+window.addEventListener("load", function () {
+  if (localStorage.getItem("playMusic") === "true") {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.5;
+    music.play().catch(() => {});
+    localStorage.removeItem("playMusic");
+  }
+});
+
+  function showGif() {
+    document.getElementById("gifBox").classList.add("show");
+  }
+
+  /* HEARTS */
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 400);
+
+  /* PHOTOS */
+  const images = [
+    "us1.jpeg",
+    "us2.jpeg",
+    "us3.jpeg",
+    "us4.jpeg",
+    "us5.jpeg",
+    "us6.JPG",
+    "us7.JPG"
+  ];
+
+  function createPhoto() {
+    const img = document.createElement("img");
+    img.src = images[Math.floor(Math.random() * images.length)];
+    img.className = "floating-photo";
+    img.style.left = Math.random() * 85 + "vw";
+    img.style.animationDuration = (7 + Math.random() * 4) + "s";
+    document.body.appendChild(img);
+    setTimeout(() => img.remove(), 11000);
+  }
+  setInterval(createPhoto, 2500);
+
+  /* INITIALS */
+  function createInitial() {
+    const letters = ["S", "M"];
+    const el = document.createElement("div");
+    el.innerText = letters[Math.floor(Math.random() * letters.length)];
+    el.className = "initial";
+    el.style.left = Math.random() * 90 + "vw";
+    el.style.animationDuration = "8s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 9000);
+  }
+  setInterval(createInitial, 2000);
+
+</script>
+
+</body>
+</html>
